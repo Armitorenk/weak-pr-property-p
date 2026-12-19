@@ -345,6 +345,24 @@ Schur–Horn-type step and is open.
 with an exact pattern G + uv and diagonal of the inverse below 1e-9: 28 with r = 3, 3 with r = 4
 (18 vertices) and 3 with r = 5 (22 vertices). See `checks/twin_class_surgery.py`.
 
+
+**What remains, sharpened (19 Dec, evening).**
+- Rigid (P)-graphs without false twins exist in large numbers (about 1 900 found among 400 000 random
+  twin-free (P)-graphs on 7–12 vertices). All of them have matching deficiency ≤ 2, so Theorem A
+  covers them.
+- Rigid, twin-free graphs with deficiency ≥ 3 also exist, e.g. `N?@XqR?WB_F_E?g?@?_`. The examples
+  we found all contain single pages, and Theorem S applies to them.
+- *Toolkit coverage.* We collected 117 rigid graphs on up to 16 vertices with deficiency ≥ 3 that
+  are not one edge away from a book factor (`checks/hard_rigid_pool.g6`). At a numerically found
+  witness, every one of them is covered: 109 by Theorem T, 8 by Theorem S. On a broader pool of 336
+  rigid graphs, Theorem B covers 314, Theorem T 15, Theorem S 1, and whole-class surgery the remaining
+  6 (`checks/toolkit_coverage.py`).
+- So the open step is structural: show that every rigid (P)-graph with deficiency ≥ 3 has, at some
+  witness, a page or twin class where one of T, F, S, E or the class surgery applies. Then close the
+  indefinite case of the class surgery. Note that the indefinite analogue of "a traceless form has an
+  orthonormal basis with zero diagonal" is false (E = diag(1, −1), F = I), so that step must use the
+  freedom in the N-diagonal.
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
