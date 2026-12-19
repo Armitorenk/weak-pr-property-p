@@ -152,6 +152,47 @@ for n = 10). For each one with deficiency ≥ 3 it establishes one of the follow
 
 (The full per-n output is in `verify10.log`.)
 
+
+## Page surgery: two more general theorems
+
+A **page** is a vertex v with N(v) = {a, b}. Let A be a witness and X = A⁻¹. By W2, A_vv ≠ 0 if and
+only if X_ab ≠ 0. In that case v can be eliminated by a Schur complement: M = A[V−v] − m mᵀ/A_vv is
+a witness pattern on G − v with M⁻¹ = X[V−v]. M differs from A only in the {a, b} block, and
+M_ab = A_ab + 1/(2X_ab).
+
+**Theorem T (twin pages).** Let u ≠ v be non-adjacent pages with the same neighbourhood {a, b}, and
+suppose some witness has X_ab ≠ 0. Then G + uv has (P). In particular this holds whenever at least
+three vertices have neighbourhood exactly {a, b}.
+
+*Proof.* Eliminate u and v. This gives M on G − {u, v} with M⁻¹ = X[H] and M_ab = A_ab + 1/x, where
+x = X_ab. Re-attach u and v as an adjacent pair: the pair block is x·P with P = [[12, −7], [−7, −6]],
+and the pair-to-{a, b} block is c = [[3, −2], [1, 3]] (rows u, v; columns a, b). Put
+A′ = [[M + cᵀ(xP)⁻¹c, cᵀ], [c, xP]]. Then:
+- A′⁻¹[H] = M⁻¹ = X[H], which has zero diagonal;
+- the pair block of A′⁻¹ is (xP)⁻¹(xP + x·cJcᵀ)(xP)⁻¹ with J = [[0, 1], [1, 0]], whose diagonal is
+  zero (checked exactly);
+- (cᵀP⁻¹c)_ab = −1, so the ab entry of A′ is A_ab + 1/x − 1/x = A_ab;
+- det A′ = det(xP)·det M ≠ 0.
+
+So A′ has pattern G + uv and is a witness. For three or more pages, W2 gives X_ab ≠ 0. ∎
+
+**Theorem S (one page and a common neighbour).** Let v be a page with N(v) = {a, b}, let some
+witness have X_ab ≠ 0, and let w ≠ v be a common neighbour of a and b with vw ∉ E. If ab ∈ E, or if
+X_aw·X_bw ≠ 0, then G + vw has (P).
+
+*Proof.* Eliminate v. Re-attach it with entries u, t, z on a, b, w and diagonal d′ = −mᵀX[H]m. Then
+A′⁻¹[H] = X[H] and (A′⁻¹)_vv = (d′ + mᵀXm)/d′² = 0. The new H-block is M + mmᵀ/d′. It changes only the
+entries ab, aw, bw (aw and bw are edges, so they stay nonzero for small z):
+- If ab ∈ E, let z → 0. Then d′ → −2utX_ab ≠ 0, and the ab entry tends to A_ab ≠ 0.
+- If ab ∉ E, choose u/t = −X_bw/X_aw. This makes d′ = −2utX_ab exactly, so the ab entry is exactly
+  A_ab + 1/(2X_ab) − 1/(2X_ab) = 0. ∎
+
+*Numerical reach (n = 11, 4 636 graphs with (P), deficiency ≥ 3, not one edge from a book factor and
+without three equal pages).* At a numerically found witness, Theorem S applies to all but 154 graphs.
+Of these, 97 are covered by Raickwade's pendant lemma and 54 more by S at another witness.
+Three graphs remain, each with single pages whose hubs have no other common neighbour. (Theorem C
+covers them by certificates.)
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
