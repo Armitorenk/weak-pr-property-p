@@ -268,6 +268,25 @@ then by Lemma 1, the pendant lemma and Theorem F, a minimal counterexample would
 not covered by Theorem S or Lemma E.
 
 
+
+**Lemma E′ (isolated pages with X_ab = 0, closed).** Let v be a page on {a, b} with
+N(a) ∩ N(b) = {v}, and let some witness have A_vv = 0. Then G + ab, G + ay or G + bz has (P) for
+some y ∈ N(b), z ∈ N(a). (The only exception is a K₃ component, which the component reduction
+handles.)
+
+*Proof.* Pivoting on {v, a} gives X_ax = −(t/u)·X_bx for every x ≠ v, a; in particular X_ab = 0, so
+w_ab = 0.
+- If D = w_va − w_vb ≠ 0, Lemma E gives G + ab (when ab ∉ E) or G + ay for any y ∈ N(b) ∖ {a, v}.
+  If no such y exists, it gives G + bz for z ∈ N(a) ∖ {b, v}. If neither exists, {v, a, b} is a K₃
+  component.
+- If D = 0, then w_va = 1/2. Suppose Lemma E fails in both directions. Then X_by = 0 for every
+  y ∈ N(b) ∖ {a, v}, and X_az = 0 for every z ∈ N(a) ∖ {b, v}. Since the page is isolated, these are
+  all the other neighbours of a and b, so every weight at a vanishes except w_av = 1/2 and w_ab = 0.
+  W1 at a then says 1/2 = 1, a contradiction. ∎
+
+Remaining for single pages: (i) X_ab ≠ 0 with no usable common neighbour; (ii) X_ab = 0 with common
+neighbours, D = 0 and the relevant X_by = 0.
+
 **Twins of higher degree (new, 19 Dec evening).** Rigid (P)-graphs with minimum degree ≥ 3 do exist
 numerically, for example `Ms\r_?`?Oa?F?M?M?` (14 vertices). They come from classes of more than r
 vertices that all have the same r-element neighbourhood N, the degree-r analogue of pages. The twin
