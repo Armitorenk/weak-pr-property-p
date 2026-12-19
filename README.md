@@ -314,6 +314,37 @@ B = W₀ + X_N⁻¹, and suppose its off-diagonal entries B₁₂, B₁₃, B₂
 Checked numerically on 27 of 28 rigid minimum-degree-3 examples (`checks/twin3_closed_form.py`).
 In the 28th the twins have A_uu = 0, which is the degree-3 analogue of case (ii).
 
+
+**Whole-class twin surgery (any degree r, including r ≥ 5).** Let T be a class of k twins with common
+neighbourhood N, |N| = r, and let A be a witness with A_ww ≠ 0 for all w ∈ T. Write
+f(y) = −yyᵀ/(yᵀX_N y). Eliminating T contributes W₀ = Σ_{w∈T} f(y_w) to the N-block, with
+y_w = m_w/A_ww.
+
+*Reduction.* Suppose there are vectors b_w (w ∈ T) with offdiag Σ f(b_w) = offdiag W₀ and
+b_uᵀX_N b_v = 0 for two twins u, v. Then G + uv has (P). Re-attach every w ≠ u, v as a separate
+vertex: row b_w/q_w, diagonal 1/q_w, where q_w = −b_wᵀX_N b_w. Re-attach u, v as an adjacent pair
+with rows spanning U = span(b_u, b_v) in a basis that is not X-orthogonal (e.g. b_u ± b_v), with pair
+block (−Y X_N Yᵀ)⁻¹. For an X-orthogonal basis of U, f(b_u) + f(b_v) = −Yᵀ(YX_NYᵀ)⁻¹Y, so the
+N-block is unchanged off the diagonal and every re-attached block of the inverse is hollow.
+
+*Existence, definite case.* Suppose all A_ww (w ∈ T) have the same sign; normalize so that
+E = −sign(A_ww)·I = I. Put c_w = y_w/√|q_w|, C₀ = [c_w], G₀ = C₀ᵀX_N C₀ (diagonal 1, trace k,
+rank ≤ r < k). Then b_w = C₀o_w works for any orthonormal basis (o_w) such that F = G₀ − I has
+zero diagonal and o_uᵀFo_v = 0.
+- Take (o_u, o_v) spanning a totally isotropic plane of F. Such a plane exists iff
+  min(n₊, n₋) + n₀ ≥ 2 for the inertia of F. Here n₋ ≥ k − r because G₀ has rank ≤ r.
+- The orthogonal complement then has tr F = 0, so it has an orthonormal basis with zero F-diagonal
+  (classical).
+- Hence, in the definite case with k ≥ r + 2 and G₀ having two eigenvalues ≥ 1, the surgery exists
+  (up to the generic nonvanishing of entries).
+
+The indefinite case (mixed signs of A_ww, which is typical) needs an indefinite analogue of this
+Schur–Horn-type step and is open.
+
+*Numerics.* All 34 rigid examples we found were repaired by solving for the b_w by least squares,
+with an exact pattern G + uv and diagonal of the inverse below 1e-9: 28 with r = 3, 3 with r = 4
+(18 vertices) and 3 with r = 5 (22 vertices). See `checks/twin_class_surgery.py`.
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
