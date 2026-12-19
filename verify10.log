@@ -1,0 +1,9 @@
+n=3: {'connected': 2, 'def<=2': 2, 'BOOK': 0, 'NO-P': 0, 'CERT': 0}
+n=4: {'connected': 6, 'def<=2': 6, 'BOOK': 0, 'NO-P': 0, 'CERT': 0}
+n=5: {'connected': 21, 'def<=2': 20, 'BOOK': 0, 'NO-P': 1, 'CERT': 0}
+n=6: {'connected': 112, 'def<=2': 111, 'BOOK': 0, 'NO-P': 1, 'CERT': 0}
+n=7: {'connected': 853, 'def<=2': 830, 'BOOK': 8, 'NO-P': 15, 'CERT': 0}
+n=8: {'connected': 11117, 'def<=2': 11087, 'BOOK': 5, 'NO-P': 25, 'CERT': 0}
+n=9: {'connected': 261080, 'def<=2': 259563, 'BOOK': 798, 'NO-P': 702, 'CERT': 17}
+n=10: {'connected': 11716571, 'def<=2': 11713899, 'BOOK': 634, 'NO-P': 2000, 'CERT': 38}
+All connected graphs with 3..10 vertices are covered. Certificates used: 55.

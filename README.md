@@ -1,0 +1,129 @@
+# Raickwade's weak edge-addition conjecture for property (P)
+
+Armağan Aydoğan (with AI assistance: Claude, Anthropic), December 2026.
+
+## The problem
+
+A graph G on n vertices has **property (P)** if some real symmetric matrix A is nonsingular, has
+off-diagonal nonzero pattern exactly E(G) (the diagonal is free), and has diag(A⁻¹) = 0.
+Equivalently, every (n−1)×(n−1) principal submatrix of A is singular.
+
+P. Raickwade, *Graph operations preserving property (P)*, arXiv:2612.24884 (Dec 2026):
+
+* **Conjecture 2 (PR).** If G is not complete and has (P), then G+e has (P) for *every* non-edge e.
+  This is **false**: see the Lean 4 counterexample at
+  [samoluka/parter-counterexample](https://github.com/samoluka/parter-counterexample), and also
+  [trureturing #44857](https://github.com/the-omega-institute/trureturing/issues/44857) and the
+  Conjecture Lab preprint ([Addes4/conjecture-lab PR #13](https://github.com/Addes4/conjecture-lab/pull/13)).
+* **Conjecture 3 (weak PR).** If G is not complete and has (P), then G+e has (P) for *some* non-edge e.
+  As of 19 Dec 2026 we know of no proof or disproof. The Conjecture Lab preprint states explicitly that
+  it does not settle it.
+
+## Results
+
+1. **Theorem A (matching deficiency at most 2).** Weak PR holds for every graph whose maximum matching
+   misses at most two vertices.
+2. **Theorem B (book factors).** Let B_k = K₂ ∨ kK₁ be the book with k pages (B₀ = K₂, B₁ = K₃).
+   Every graph with a spanning subgraph whose components are books has (P), and so does every spanning
+   supergraph of it. Hence weak PR holds for every graph that is at most one edge away from a book factor.
+   This extends the theorem of Arunkumar–Jerisha (arXiv:2608.02107; perfect matching ⇒ (P)).
+3. **Theorem C (computer-assisted).** Weak PR holds for **every graph on at most 10 vertices**.
+   `verify.py` re-checks this from scratch. It takes about 10 minutes and needs networkx, mpmath and nauty.
+
+We checked the literature and GitHub on 19 Dec 2026 and did not find Theorems A–C elsewhere. Please tell
+us if we missed something.
+
+## Proofs
+
+Write X = A⁻¹. A witness A is **strong** if no nonzero symmetric Z, zero on the diagonal and on E(G),
+makes AZA diagonal. Equivalently, the linear map H ↦ diag(XHX) is onto ℝⁿ, where H ranges over symmetric
+matrices supported on the diagonal and E(G). (If y is orthogonal to the image, then Z = X diag(y) X is
+such a matrix, and diag(y) = AZA.)
+
+**Lemma 1 (supergraph lemma).** If G has a strong witness, then every spanning supergraph of G has a
+strong witness.
+*Proof.* Perturb A by a free diagonal, by the edge entries, and by ε times the new edges. The map
+(parameters) ↦ diag(A⁻¹) has an onto derivative in the old parameters. By the implicit function theorem,
+for every small ε ≠ 0 there is a solution near A. It is nonsingular, keeps every old edge nonzero, and
+has entry ε ≠ 0 on each new edge. Strength is an open condition, so the new witness is strong. ∎
+
+**Lemma 2.** The following are strong witnesses:
+- a perfect-matching permutation matrix;
+- (J−I)⁻¹ for K_r (r ≥ 2);
+- direct sums of strong witnesses.
+
+*Proof.* For a permutation P, PZP diagonal with zero diagonal forces Z = 0. K_r has no non-edges.
+For direct sums, the off-diagonal block A₁Z₁₂A₂ = 0 forces Z₁₂ = 0. ∎
+
+**Lemma 3 (books).** For k ≠ 2, the following matrix is a strong witness for B_k:
+- each page vertex has diagonal entry 1 and both of its hub edges equal to 1;
+- the hubs a, b have diagonal entries k, and A_ab = k − 2.
+
+Its inverse is X = [[I − J, J/2], [J/2, [[0, −½], [−½, 0]]]], so diag X = 0, and det A = −4.
+B₂ = K₄ − e contains 2K₂, so it is strong by Lemmas 1 and 2.
+*Proof of strength.* Take D = diag(δ₁, …, δ_k, ε_a, ε_b) with XDX zero on the diagonal, and set
+σ = Σδ. The hub rows give ε_a = ε_b = −σ. The page rows give δ_v = σ/2. Summing, σ(1 − k/2) = 0, so
+D = 0 for k ≠ 2. ∎
+(The witness is checked exactly in `checks/book_witness.py`.)
+
+**Theorem B** follows from Lemmas 1–3.
+
+**Theorem A.** Let G be non-complete with (P), and let M be a maximum matching. G has no isolated vertex:
+a zero row would give X_uu = 1/A_uu ≠ 0.
+- If M is perfect, then G+e has a K₂-factor for every non-edge e.
+- If M misses exactly u and v, then uv is not an edge, and G+uv has a perfect matching.
+- If M misses exactly w, then w has a neighbour b, which is matched to some a. If wa is not an edge,
+  G+wa has the factor M − ab + triangle{w,a,b}. If wa is an edge, G already has it, and any non-edge works.
+
+Each case ends with a factor of K₂'s and K₃'s, so Theorem B applies. ∎
+
+**Reduction to connected graphs.** G has (P) iff every component does, because S(G) is block diagonal.
+If some component C is not complete, apply weak PR to C. If every component is complete, each has order
+≥ 2 and G is strong (Lemma 2), so Lemma 1 applies.
+
+**Lemmas used to rule out (P)**:
+- isolated vertex (above);
+- antenna: two pendant vertices u₁, u₂ on one host h. For a pendant u, (AX)_{uu} = A_uh X_hu = 1 and
+  (AX)_{uh} = A_uu X_uh = 0, so A_uu = 0. Then rows u₁ and u₂ of A are both multiples of e_h, so A is
+  singular;
+- pendant reduction: if u is pendant with host h, then G has (P) iff G − {u, h} has (P)
+  (Raickwade, Thm 2.2);
+- a bipartite component with unequal sides has no (P) (arXiv:2512.10590, Thm 2.3).
+
+**Theorem C (method).** By the reduction and Theorem A, only connected graphs with matching deficiency
+≥ 3 remain. `verify.py` generates all connected graphs on 3–10 vertices with nauty (11 716 571 graphs
+for n = 10). For each one with deficiency ≥ 3 it establishes one of the following:
+- **BOOK**: G or G+e has a book factor;
+- **NO-P**: pendant reductions end in an isolated vertex, an antenna, or an unbalanced bipartite
+  component;
+- **CERT**: a stored witness for G+e, proved by a Krawczyk interval test (60 digits, box radius 1e-30)
+  on the square system A(y)X − I = 0, diag X = 0. Here n entries y of A are unknowns and the others are
+  fixed exact numbers. The test also checks that no edge entry can vanish.
+
+| n | connected | deficiency ≤ 2 | BOOK | NO-P | CERT |
+|---|---|---|---|---|---|
+| 3–8 | 12 111 | 12 056 | 13 | 42 | 0 |
+| 9 | 261 080 | 259 563 | 798 | 702 | 17 |
+| 10 | 11 716 571 | 11 713 899 | 634 | 2 000 | 38 |
+
+(The full per-n output is in `verify10.log`.)
+
+## Further observations (not used above)
+
+- A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
+  Theorem A cannot simply be pushed further.
+- **Lemma D.** If some witness has X∘X (entrywise square) nonsingular, then G+e has (P) for every
+  non-edge e. (Apply the implicit function theorem in the diagonal entries alone.)
+- **Bifurcation criterion.** Let V_G be the set of witnesses. At a witness where V_G is a manifold of
+  dimension N − rank J, G+e has (P) if the rigidity certificate entry Z_e has a regular zero on V_G.
+  (Proof: Lyapunov–Schmidt reduction.) This criterion predicts exactly which edges fail in the
+  10-vertex PR counterexample.
+- A numerical search over 466 rigid graphs on about 12 vertices found no counterexample to weak PR.
+
+## Files
+
+- `verify.py`: full computer-assisted check for n ≤ 10.
+- `certificates/edge_certificates.json`: 65 witnesses for G+e (pattern, free coordinates, 60-digit
+  values).
+- `checks/book_witness.py`: exact check of the book witnesses.
+- `verify10.log`: output of `python3 verify.py 10`.
