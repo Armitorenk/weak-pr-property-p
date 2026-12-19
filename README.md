@@ -238,6 +238,21 @@ Of these, 97 are covered by Raickwade's pendant lemma and 54 more by S at anothe
 Three graphs remain, each with single pages whose hubs have no other common neighbour. (Theorem C
 covers them by certificates.)
 
+
+**Where a complete proof stands (19 Dec 2026).** A minimal counterexample to weak PR:
+- has at least 12 vertices (Theorem C);
+- has minimum degree ≥ 2 (pendant lemma and induction);
+- has no two vertices with the same 2-element neighbourhood (Theorem F);
+- has matching deficiency ≥ 3 (Theorem A);
+- is rigid, i.e. has no strong witness (Lemma 1).
+
+Single pages are mostly handled by Theorem S and Lemma E. The open part is graphs with no pages.
+Up to 11 vertices, every such graph with deficiency ≥ 3 is one edge away from a book factor. On 13–14
+vertices this fails: for example `LA?~ER_UE_L?Y?`, `LO@\SrOM@oX?i?` and `LCQrU_w[@oT?U?` have minimum
+degree 3, deficiency ≥ 3 and (numerically) (P), but no book factor even after adding one edge.
+Numerically they have strong witnesses, so weak PR holds for them by Lemma 1. A proof would need a
+combinatorial criterion for strength that goes beyond books.
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
