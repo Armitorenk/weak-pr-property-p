@@ -253,6 +253,20 @@ degree 3, deficiency ≥ 3 and (numerically) (P), but no book factor even after 
 Numerically they have strong witnesses, so weak PR holds for them by Lemma 1. A proof would need a
 combinatorial criterion for strength that goes beyond books.
 
+
+**A reduction, and what the SSP literature does and does not give.** Our strong witnesses are the
+analogue of the strong spectral property (SSP) in the inverse eigenvalue problem of a graph
+(Barrett–Fallat–Hall–Hogben–Lin–Shader 2017). Lemma 1 is the analogue of their supergraph lemma.
+The Matrix Liberation Lemma (arXiv:1708.00064 §7; liberation sets: Lin–Oblak–Šmigoc,
+arXiv:2302.01670) transfers word for word to (P). For a single added edge, though, its hypothesis
+forces the witness to be strong already, so it gives nothing beyond Lemma 1 for weak PR.
+
+Numerically, every (P)-graph with minimum degree ≥ 3 that we tested is strong: 600 random graphs on
+8–12 vertices, and all 111 connected cubic graphs on 6–12 vertices. Every rigid graph we have seen
+contains a vertex of degree ≤ 2. If this holds in general ("minimum degree ≥ 3 and (P) ⇒ strong"),
+then by Lemma 1, the pendant lemma and Theorem F, a minimal counterexample would have a single page
+not covered by Theorem S or Lemma E.
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
