@@ -27,10 +27,14 @@ P. Raickwade, *Graph operations preserving property (P)*, arXiv:2612.24884 (Dec 
    Every graph with a spanning subgraph whose components are books has (P), and so does every spanning
    supergraph of it. Hence weak PR holds for every graph that is at most one edge away from a book factor.
    This extends the theorem of Arunkumar–Jerisha (arXiv:2608.02107; perfect matching ⇒ (P)).
-3. **Theorem C (computer-assisted).** Weak PR holds for **every graph on at most 10 vertices**.
-   `verify.py` re-checks this from scratch. It takes about 10 minutes and needs networkx, mpmath and nauty.
+3. **Theorem C (computer-assisted).** Weak PR holds for **every graph on at most 11 vertices**.
+   `verify.py` re-checks n ≤ 10 from scratch in about 10 minutes (networkx, mpmath, nauty).
+   `verify11.py` re-checks n = 11 in about 7 minutes on 2 cores (adds gcc and python-flint):
+   1 006 700 565 connected graphs, of which 413 305 have deficiency ≥ 3.
 
-We checked the literature and GitHub on 19 Dec 2026 and did not find Theorems A–C elsewhere. Please tell
+We checked the literature and GitHub on 19 Dec 2026 and did not find Theorems A–C elsewhere.
+Related but different: arXiv:2608.10661 proves that joins and lexicographic products of (P)-graphs
+with at least 3 vertices have (P); its sides must themselves have (P), so books are not covered. Please tell
 us if we missed something.
 
 ## Proofs
@@ -90,6 +94,33 @@ If some component C is not complete, apply weak PR to C. If every component is c
   (Raickwade, Thm 2.2);
 - a bipartite component with unequal sides has no (P) (arXiv:2512.10590, Thm 2.3).
 
+
+**Weight lemmas (used by `obstruction.py` for n = 11).** For a witness A with X = A⁻¹, put
+w_uv = A_uv X_uv on edges.
+- **W1.** Σ_{u∼v} w_vu = 1 at every vertex v, because (AX)_vv = 1 and X_vv = 0.
+- **W2 (pages).** Let T be the set of vertices whose neighbourhood is exactly {a, b}. For v ∈ T,
+  write d = A_vv, u = A_va, t = A_vb. Then (AX)_va = 0 and (AX)_vb = 0 give d·X_va = −t·X_ab and
+  d·X_vb = −u·X_ab. So exactly one of the following holds:
+  - (i) X_ab ≠ 0. Then every v ∈ T has d ≠ 0 and w_va = w_vb = 1/2. If ab is an edge, then w_ab ≠ 0.
+  - (ii) X_ab = 0. Then every v ∈ T has d = 0, so row v of A is u·e_a + t·e_b. Hence |T| ≤ 2 and
+    w_ab = 0. If |T| = 2, the two rows determine rows a and b of X: they are supported on T, so
+    w_ax = w_bx = 0 for every x ∉ T.
+
+  For |T| ≥ 3 only (i) is possible. (This is the half-weight lemma of the Conjecture Lab preprint.)
+- **W3 (page elimination).** If |T| ≥ 3, eliminate T by a Schur complement. Each page has d ≠ 0, so
+  this is possible. The result M is a witness for G − T with its ab entry changed to
+  A_ab + |T|/(2X_ab), and M⁻¹ equals X on the remaining vertices. So, if ab is not an edge, G − T + ab
+  has a witness with the same weights and with w_ab = |T|/2. If ab is an edge, then either G − T has a
+  witness with w′_ab = w_ab + |T|/2 ≠ 0, or G − T − ab has one and w_ab = −|T|/2.
+- **W4 (pendant).** If u is a pendant vertex with host h, then A_uu = 0 and row h of X is zero except
+  for X_hu. Hence the restriction of A to G − {u, h} is a witness with inverse X[G−{u,h}], so all
+  weights there are unchanged.
+
+`obstructed(G)` applies W3 and W4 recursively and branches on W2. It reports "no (P)" only when every
+branch makes the exact rational linear system W1, with its forced and nonzero conditions, infeasible.
+As a sanity check, it never fires on any of the 8 710 graphs certified to have (P) (it must not), and it
+does reprove that the 10-vertex PR counterexample G + x₁x₂ lacks (P).
+
 **Theorem C (method).** By the reduction and Theorem A, only connected graphs with matching deficiency
 ≥ 3 remain. `verify.py` generates all connected graphs on 3–10 vertices with nauty (11 716 571 graphs
 for n = 10). For each one with deficiency ≥ 3 it establishes one of the following:
@@ -105,6 +136,7 @@ for n = 10). For each one with deficiency ≥ 3 it establishes one of the follow
 | 3–8 | 12 111 | 12 056 | 13 | 42 | 0 |
 | 9 | 261 080 | 259 563 | 798 | 702 | 17 |
 | 10 | 11 716 571 | 11 713 899 | 634 | 2 000 | 38 |
+| 11 | 1 006 700 565 | 1 006 287 260 | 74 619 | 329 705 + 1 382 (weight lemmas) | 7 599 |
 
 (The full per-n output is in `verify10.log`.)
 
@@ -127,3 +159,6 @@ for n = 10). For each one with deficiency ≥ 3 it establishes one of the follow
   values).
 - `checks/book_witness.py`: exact check of the book witnesses.
 - `verify10.log`: output of `python3 verify.py 10`.
+- `verify11.py`, `obstruction.py`, `deffilt.c`: the n = 11 check.
+- `certificates/edge_certificates_n11.json.gz`: 8 744 ball-arithmetic certificates for n = 11.
+- `verify11.log`: output of `python3 verify11.py`.

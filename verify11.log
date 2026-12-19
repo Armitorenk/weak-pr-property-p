@@ -1,0 +1,12 @@
+connected graphs on 11 vertices with deficiency >= 3: 413305
+0 {'NO-P': 1}
+50000 {'NO-P': 45786, 'BOOK': 3162, 'OBST': 331, 'CERT': 722}
+100000 {'NO-P': 88298, 'BOOK': 8973, 'OBST': 681, 'CERT': 2049}
+150000 {'NO-P': 115255, 'BOOK': 30232, 'OBST': 862, 'CERT': 3652}
+200000 {'NO-P': 161994, 'BOOK': 33493, 'OBST': 862, 'CERT': 3652}
+250000 {'NO-P': 206983, 'BOOK': 37812, 'OBST': 1036, 'CERT': 4170}
+300000 {'NO-P': 245927, 'BOOK': 46687, 'OBST': 1273, 'CERT': 6114}
+350000 {'NO-P': 277059, 'BOOK': 63961, 'OBST': 1382, 'CERT': 7599}
+400000 {'NO-P': 317809, 'BOOK': 73211, 'OBST': 1382, 'CERT': 7599}
+n=11: {'NO-P': 329705, 'BOOK': 74619, 'OBST': 1382, 'CERT': 7599}
+All connected graphs on 11 vertices are covered.
