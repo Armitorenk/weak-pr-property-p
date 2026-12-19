@@ -289,6 +289,31 @@ off-diagonal entries as the old contribution W₀.
   G + uv gets a witness (diagonal of the inverse < 1e-15, exact pattern G + uv). A proof that real
   solutions with σ ≠ 0 always exist for r = 3, 4 is still missing.
 
+
+**Theorem T3 (degree-3 twins, closed form).** Let u, v be non-adjacent with N(u) = N(v) = N,
+|N| = 3. Take a witness A with A_uu·A_vv ≠ 0 and X_N := X[N, N] nonsingular. Let
+W₀ = m_u m_uᵀ/A_uu + m_v m_vᵀ/A_vv, where m_u, m_v are the rows of u, v on N. Let
+B = W₀ + X_N⁻¹, and suppose its off-diagonal entries B₁₂, B₁₃, B₂₃ are all nonzero. Then G + uv has
+(P), except possibly in the non-generic case below where n is parallel to a coordinate vector.
+
+*Proof.*
+1. Choose the plane U = n⊥ in ℝ³ and rows Y (2×3) spanning U with y₁ᵀX_N y₂ ≠ 0. Set Q = −Y X_N Yᵀ,
+   pair block P = Q⁻¹ and C = PY. Since Q has diagonal −yᵢᵀX_N yᵢ, the pair block of the inverse is
+   hollow.
+2. For a plane U = n⊥, Yᵀ(YX_N Yᵀ)⁻¹Y = X_N⁻¹ − ppᵀ/(nᵀp) with p = X_N⁻¹n. So the new contribution is
+   W = −X_N⁻¹ + ppᵀ/c, where c = pᵀX_N p.
+3. Matching the off-diagonal entries of W₀ means p_i p_j = c·B_ij. With s = sign(B₁₂B₁₃B₂₃), this has
+   the real solution p_i² = s·B_ij·B_ik/B_jk (signs chosen to match).
+4. Consistency c = pᵀX_N p follows from 2Σ_{i<j} x_ij B_ij = 1. Each twin gives ⟨m mᵀ/A_ww, X_N⟩ = −1,
+   so the W₀ part contributes −2; and ⟨X_N⁻¹, X_N⟩ = 3 with X_N hollow.
+5. Put n = X_N p. A generic choice of basis makes every entry of C nonzero, unless n is parallel to a
+   coordinate vector.
+6. The new N-block equals the old one off the diagonal. A′⁻¹ agrees with X off the pair, and the
+   determinant factorizes, so A′ is a witness for G + uv. ∎
+
+Checked numerically on 27 of 28 rigid minimum-degree-3 examples (`checks/twin3_closed_form.py`).
+In the 28th the twins have A_uu = 0, which is the degree-3 analogue of case (ii).
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
