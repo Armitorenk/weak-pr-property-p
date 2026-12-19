@@ -267,6 +267,28 @@ contains a vertex of degree ≤ 2. If this holds in general ("minimum degree ≥
 then by Lemma 1, the pendant lemma and Theorem F, a minimal counterexample would have a single page
 not covered by Theorem S or Lemma E.
 
+
+**Twins of higher degree (new, 19 Dec evening).** Rigid (P)-graphs with minimum degree ≥ 3 do exist
+numerically, for example `Ms\r_?`?Oa?F?M?M?` (14 vertices). They come from classes of more than r
+vertices that all have the same r-element neighbourhood N, the degree-r analogue of pages. The twin
+surgery of Theorem T generalizes as follows. Eliminate two non-adjacent twins u, v (needs
+A_uu, A_vv ≠ 0). Re-attach them as an adjacent pair with rows Y (2×r, scaled by the pair block) and
+pair block P = Q⁻¹ with Q = [[−y₁ᵀX_N y₁, σ], [σ, −y₂ᵀX_N y₂]]. This makes the pair block of the
+inverse hollow. The N-block stays the same off the diagonal iff W(Y) = YᵀQ⁻¹Y has the same
+off-diagonal entries as the old contribution W₀.
+- **Identity.** ⟨W, X_N⟩ = −2 − 2σ(σ + y₁ᵀX_N y₂)/det Q. Since ⟨W₀, X_N⟩ = −2, a solution with
+  σ ≠ 0 must have σ = −y₁ᵀX_N y₂. With this choice one off-diagonal equation becomes automatic.
+- **Count.** Rows of Y can be rescaled freely, which leaves 2r − 2 unknowns against r(r−1)/2 − 1
+  equations:
+  - r = 2: no equations, so every Y with σ ≠ 0 works. This is why Theorem T needs no further
+    condition.
+  - r = 3: a 2-parameter family.
+  - r = 4: a 1-parameter family.
+  - r ≥ 5: overdetermined.
+- **Status.** For the 14-vertex rigid example the r = 3 construction was carried out numerically, and
+  G + uv gets a witness (diagonal of the inverse < 1e-15, exact pattern G + uv). A proof that real
+  solutions with σ ≠ 0 always exist for r = 3, 4 is still missing.
+
 ## Further observations (not used above)
 
 - A rigid graph with deficiency 3 exists (9 vertices). So "deficiency ≥ 3 ⇒ strong" is false, and
