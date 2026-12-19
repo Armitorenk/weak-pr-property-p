@@ -85,6 +85,18 @@ Each case ends with a factor of K₂'s and K₃'s, so Theorem B applies. ∎
 If some component C is not complete, apply weak PR to C. If every component is complete, each has order
 ≥ 2 and G is strong (Lemma 2), so Lemma 1 applies.
 
+
+**Corollary (infinite classes).** Weak PR holds for every graph G with (P) in which every
+non-complete component has a matching missing at most two vertices. By the component reduction,
+Theorem A applies to such a component. In particular, weak PR holds for:
+- graphs with a Hamiltonian path in each component;
+- claw-free graphs (Sumner, Las Vergnas: a connected claw-free graph has a matching missing at most one
+  vertex);
+- vertex-transitive graphs (a connected vertex-transitive graph has a matching missing at most one
+  vertex);
+- graphs with minimum degree ≥ n/2 (Dirac);
+- 2-edge-connected cubic graphs (Petersen).
+
 **Lemmas used to rule out (P)**:
 - isolated vertex (above);
 - antenna: two pendant vertices u₁, u₂ on one host h. For a pendant u, (AX)_{uu} = A_uh X_hu = 1 and
