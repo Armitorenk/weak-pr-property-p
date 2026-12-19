@@ -187,6 +187,51 @@ entries ab, aw, bw (aw and bw are edges, so they stay nonzero for small z):
 - If ab ∉ E, choose u/t = −X_bw/X_aw. This makes d′ = −2utX_ab exactly, so the ab entry is exactly
   A_ab + 1/(2X_ab) − 1/(2X_ab) = 0. ∎
 
+
+**Theorem F (twin pages, without the X_ab ≠ 0 assumption).** Let G be non-complete with (P), and let
+u, v be non-adjacent vertices with N(u) = N(v) = {a, b}. If weak PR holds for all graphs with fewer
+vertices, then it holds for G. Two consequences:
+- a minimal counterexample to weak PR has no two vertices with the same 2-element neighbourhood;
+- with Theorem C, weak PR holds for every graph on at most 15 vertices that has such a pair.
+
+*Proof.* Take any witness A.
+- If X_ab ≠ 0, Theorem T applies.
+- If X_ab = 0, then by W2 A_uu = A_vv = 0 and rows u, v of A are supported on {a, b}. Their 2×2 block
+  C is invertible, because A is. Order the vertices as u, v, a, b, then H = G − {u, v, a, b}. The block
+  of A on {u, v, a, b} is K = [[0, C], [Cᵀ, Q]], and K⁻¹ = [[−C⁻ᵀQC⁻¹, C⁻ᵀ], [C⁻¹, 0]] has zero
+  {a, b} block. The rows of u and v vanish on H, so the Schur complement of K is exactly A[H]. Hence
+  A[H] is a witness for H.
+
+  Conversely, let M be any witness for a graph H′ on V(H). Choose a generic invertible C, any supports
+  and nonzero values for the rows α, β of a and b into H, and any A_ab. Then
+  A = [[K, (0; α; β)], [·, M]] has Schur complement M, so A⁻¹[H] = M⁻¹ is hollow. The {a, b} block of
+  A⁻¹ is 0. The {u, v} block is C⁻ᵀ(R − Q)C⁻¹ with R = (α; β)M⁻¹(α; β)ᵀ, and its diagonal vanishes
+  for the A_aa, A_bb solving a 2×2 linear system with matrix [[p², r²], [q², s²]], where
+  C⁻¹ = [[p, q], [r, s]]. This system is nonsingular for generic C.
+
+  This gives (P) for:
+  - G + ab, if ab ∉ E (take A_ab ≠ 0);
+  - G + ax, if x ∈ H and ax ∉ E (take α_x ≠ 0), and likewise G + bx;
+  - G + f, if a and b are adjacent to everything and H is not complete. Here H has (P) (witness
+    A[H]); by hypothesis some H + f has (P); glue it back.
+
+  If a and b are adjacent to everything and H is complete or has one vertex, then G already has a book
+  factor (spine ab with pages u and v, plus H as a clique or as a third page). ∎
+
+**Lemma E (one page with X_ab = 0).** Let v be a page with N(v) = {a, b}, at a witness with A_vv = 0.
+Write u = A_va and t = A_vb, and let D = w_va − w_vb.
+- (E1) If ab ∉ E and D ≠ 0, then G + ab has (P).
+- (E2) If y ∈ N(b) ∖ N[a], y ≠ v, and D ≠ 0 or X_by ≠ 0, then G + ay has (P). The same holds with a
+  and b swapped.
+
+*Proof.* Pivot on {v, a}; its block [[0, u], [u, A_aa]] is invertible. The Schur complement is
+M = A[H] + (A_aa t²/u²) e_b e_bᵀ − (t/u)(e_b αᵀ + α e_bᵀ), where α is row a on H = V ∖ {v, a}.
+Change α to α′ = α + ε e_y (or + ε e_b for E1), and change row b of A[H] so that M is unchanged.
+The b–y entry becomes A_by + (t/u)ε, and the bb entry is adjusted. Then A′⁻¹[H] = X[H], and
+(A′⁻¹)_aa = (t/u)² X_bb = 0. Finally, (A′⁻¹)_vv = 0 is equivalent to
+A′_aa · (1 + 2(t/u)(Xα′)_b) = α′ᵀXα′, and 1 + 2(t/u)(Xα)_b = w_va − w_vb = D. So it is solvable for
+small ε ≠ 0 under the stated conditions. ∎
+
 *Numerical reach (n = 11, 4 636 graphs with (P), deficiency ≥ 3, not one edge from a book factor and
 without three equal pages).* At a numerically found witness, Theorem S applies to all but 154 graphs.
 Of these, 97 are covered by Raickwade's pendant lemma and 54 more by S at another witness.
