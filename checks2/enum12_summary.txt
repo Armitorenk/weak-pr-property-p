@@ -1,0 +1,5 @@
+  11147 bookfactor
+    561 noP-proof
+      3 noP?
+     26 rigid-ok
+  16998 strong

@@ -404,3 +404,7 @@ with an exact pattern G + uv and diagonal of the inverse below 1e-9: 28 with r =
 - `verify11.py`, `obstruction.py`, `deffilt.c`: the n = 11 check.
 - `certificates/edge_certificates_n11.json.gz`: 8 744 ball-arithmetic certificates for n = 11.
 - `verify11.log`: output of `python3 verify11.py`.
+
+## Further partial results (Dec 2026)
+
+See [PARTIAL_RESULTS_2.md](PARTIAL_RESULTS_2.md): cut-vertex and 2-separation reductions, split-graph strength theorem, contraction-lift and page-splitting lemmas, vertex re-attachment lemmas (UG', UG*, Z0-local), the twin step as an indefinite Schur-Horn problem, and an exhaustive numerical check on 12 vertices. The conjecture remains open.
