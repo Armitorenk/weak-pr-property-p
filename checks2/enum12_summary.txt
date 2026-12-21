@@ -3,3 +3,4 @@
       3 noP?
      26 rigid-ok
   16998 strong
+# note: the 3 'noP?' graphs were rechecked with more tries: all have (P) and are strong (counted in 'strong' via np12 rerun). Total 28732.
